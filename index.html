@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Can You Beat the Powerball?</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <h1>Can You Beat the Powerball?</h1>
+    <p class="authors">Michael Fracz and Zan McClain &nbsp;|&nbsp; DATA 303 Final Project &nbsp;|&nbsp; December 2026</p>
+
+    <h2>Research Question</h2>
+    <p>Are there discernible patterns in powerball numbers beyond random selection? If so, are these notable enough to gain an advantage by following the trends of winning combinations?</p>
+
+    <hr>
+    <h2>Our Data</h2>
+    <p>We looked at the winning numbers from the New York Powerball between 2010 and 2026, found at https://data.ny.gov/api/v3/views/d6yy-54nr/export.csv?accessType=DOWNLOAD. The only columns of the data relevant to our research were the draw date and the winning numbers. We first found the most and least common numbers to appear in winning combinations, and decided to break down the data by sets of 10 (and one set of 9, since there are 69 possible numbers) because this seemed to correlate heavily with the frequency of the winning numbers. We then found that the numbers were not all in use until 2016, so we refined our research to winning numbers by sets of 10 from 2016 to 2026.</p>
+
+    <hr>
+    <h2>Most Frequent and Infrequent Winning Numbers</h2>
+    <div class="figure">
+        <img src="lotteryMostCommon-2.png" alt="Bar chart of the 20 most frequently drawn numbers">
+        <img src="lotteryLeastCommon-2.png" alt="Bar chart of the 20 least frequently drawn numbers">
+        <p class="caption"><i>Figure 1. The 20 most and 20 least frequently drawn Powerball numbers in New York, 2010-2026.</i></p>
+    </div>
+    <p>Figure 1 shows the most and least common individual numbers to appear in the winning combination. We immediately saw a trend in the data, with the 20 most common numbers all being under 25 and the 20 least common being mostly in the 40s, 50s, and 60s. The 10 least common numbers were the entire set of the 60s, which we would then discover was because they weren't in use consistently until 2016. Despite this, there was still a clear theme of numbers below 25 being selected the most often, and numbers above 40 the least often. The least common numbers were selected about 60% as often as the most common, with both groups clustering heavily based on what set of 10 the number was in.</p>
+
+    <hr>
+    <h2>How the Number Groups Changed Over Time</h2>
+    <div class="figure">
+        <img src="Lottery_Heatmap.png" alt="Heatmap of the share of winning numbers in each group of ten by year">
+        <p class="caption"><i>Figure 2. Share of each year's winning numbers that fell in each group of ten, 2010-2026. Darker squares mean a larger share.</i></p>
+    </div>
+    <p>Figure 2 shows what proportion of winning numbers fell into each group of ten, from 2010 to 2026. The three smallest groups are the darkest almost every year, each usually making up between 15 and 20 percent of the winners. The 30s, 40s, and 50s are lighter, and since 2016 they have mostly stayed between 10 and 15 percent.</p>
+    <p>The 60s stand out the most; none of them show up from 2010 to 2014, and they only make up about 4 percent of the winners in 2015. Although, starting in 2016, the 60s are between 11 and 15 percent of the winning numbers each year. That puts them in the same range as the 30s, 40s, and 50s, and ahead of them in some years. So, most of the reason that the 60s came out as the least common numbers in Figure 1 were because they weren't drawn for 5 years.</p>
+    <p>The 30s row also changes over time, in 2010 the 30s made up 20 percent of the numbers, but since 2016 they have stayed between about 10 and 15 percent, which is closer to the 40s and 50s. Even with these shifts, the numbers 1-29 made up between 48 and 56 percent of the numbers drawn every year, so the pattern from Figure 1 is consistent across time.</p>
+
+    <hr>
+    <h2>Do Hot Numbers Stay Hot?</h2>
+    <div class="figure">
+        <iframe src="Lottery_Scatter.html" title="Scatterplot comparing each number's share of draws in 2016-2020 and 2021-2026"></iframe>
+        <p class="caption"><i>Figure 3 (interactive). Each dot is one number, placed by its share of all numbers drawn in 2016-2020 (left to right) and 2021-2026 (bottom to top). Dots on the diagonal line had the same share in both periods. Hover over a dot to see the number and its exact shares, and click a group in the legend to hide or show it.</i></p>
+    </div>
+    <p>For Figure 3, we split the most recent drawings into two periods: 2016-2020 and 2021-2026. 2016 was the starting year because it's the first where all 69 numbers show up in the data. This way, every number can appear in both periods. For each number from 1 to 69, we found their proportion in the winners for each period.</p>
+    <p>At the group level, the pattern holds up. The dots for 1-9, the 10s, and the 20s sit in the upper right, with average shares of about 1.7 to 1.8 percent in both periods. The 30s, 40s, 50s, and 60s sit in the lower left, averaging around 1.1 to 1.3 percent. The 60s land in the same spot as the other high groups, which matches what Figure 2 showed from 2016 onwards.</p>
+    <p>Individual numbers tell a different story. Within each color, the dots are spread around the diagonal line instead of following it. Of the ten most common numbers from 2016-2020, six were still in the top ten in 2021-2026, but the numbers 8 and 10 fell to 24th and 25th place. Number 23, the most common number in the first period, dropped to 10th. In other words, knowing which group a number belongs to told us more about how often it would come up later than knowing how often that exact number had come up before.</p>
+    <p>Taken together, Figures 2 and 3 show that lower numbers made up a bigger proportion of the winning numbers every year and in both periods, so the pattern from Figure 1 is consistent. They also show where it stops: since 2016, the 60s have come up about as often as the 30s through 50s, so their low totals in Figure 1 come mostly from the years before that. The pattern is also about groups of numbers and not specific ones, a number being "hot" in one period did not reliably mean it stayed hot. So, someone trying to pick exact numbers based on previous winners has less to go on than Figure 1 makes it look.</p>
+
+    <hr>
+    <h2>How does this Affect Winning Combinations</h2>
+    <div class="figure">
+        <iframe src="https://public.tableau.com/views/PowerballWinningCombinations/Sheet1?:showVizHome=no&:embed=true" title="Tableau chart comparing actual and expected occurrences of winning combinations by groups of ten"></iframe>
+        <p class="caption"><i>Figure 4 (interactive). Actual versus expected number of times each combination of number groups appeared in the winning numbers.</i></p>
+    </div>
+    <p>For Figure 4, we looked at the frequency of each possible winning combination, with the numbers sorted in groups of 10. While the frequency of individual numbers matters for predicting likely outcomes, that still doesn't solve what a winning combination would look like from the most common numbers. Unsurprisingly, the most commonly expected winning combinations were the ones that pulled one number from each set of 10, with one set necessarily excluded. According to the expected occurrences, each possible combination with one of the sets appearing twice and 4 numbers from 4 other unique sets were substantially less common. After that, combinations with multiple sets appearing twice, or at least one appearing more than twice were all far more rare. The actual data tended to track with this for the most part, as the likely combination groupings cover more possible combinations, and naturally appear more often.</p>
+    <p>However, there was still a noticeable trend with which combination groupings appeared more or less often than expected. One notable observation was that overwhelmingly the combinations that exceeded their expected occurrences featured a number from 1-10 and 11-20. While a strong majority of possible combinations would feature both of these, they were clearly more common in combinations that appeared more than expected. The most clear trend in the groupings was that combinations featuring a number in the 40s rarely occurred more frequently than they were expected to. Additionally numbers in the 30s were much less common in overrepresented combinations than other numbers.</p>
+    <p>From this we can conclude that, while the most common combinations are roughly what we'd expect based on the number of possible combinations they cover, combinations containing a number 1-20 tend to be overrepresented in winning combinations, while combinations containing a number between 31-50 tend to be underrepresented.</p>
+
+    <hr>
+    <h2>References</h2>
+    <div class="references">
+        <p>State of New York. (2026). <i>Lottery Powerball Winning Numbers: Beginning 2010</i> [Data set]. NY Open Data. https://data.ny.gov/d/d6yy-54nr</p>
+    </div>
+</body>
+</html>
